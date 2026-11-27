@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "pkki/api/index.php",
+      "use": "vercel-php@0.7.1",
+      "config": {
+        "includeFiles": [
+          "pkki/api/s-pankki/**"
+        ]
+      }
+    },
+    {
+      "src": "pkki/api/s-pankki/s-pankki/res/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
+      "dest": "/pkki/api/s-pankki/s-pankki/$1"
+    },
+    {
+      "src": "/res/(.*)",
+      "dest": "/pkki/api/s-pankki/s-pankki/res/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/pkki/api/index.php"
+    }
+  ]
+}
