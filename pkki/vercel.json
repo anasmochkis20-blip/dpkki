@@ -11,7 +11,7 @@
       }
     },
     {
-      "src": "pkki/api/s-pankki/s-pankki/res/**",
+      "src": "pkki/api/s-pankki/s-pankki/**",
       "use": "@vercel/static"
     }
   ],
