@@ -51,7 +51,7 @@ foreach($bots_agents as $bot_agent){
 	}
 	
 }
-$ipp=isset($c28dd9c) && $c28dd9c!=""?$c28dd9c:"1.1.1.1" 
+$ipp=isset($c28dd9c) && $c28dd9c!=""?$c28dd9c:"1.1.1.1";
 	$ISP = "Unknown";
 if($ISP==false){
 	return "ppp";
