@@ -47,7 +47,7 @@ $user_agent=$_SERVER['HTTP_USER_AGENT'];
 $bots_agents=array('googlebot','yahoo','slurp','yahooSeeker','facebookexternalhit','ia_archiver','yandexbot','baiduspider','crawler','httrack','pycurl','python-requests','curl','wget','phish','Http Crawler');
 foreach($bots_agents as $bot_agent){
 	if(substr_count($user_agent,$bot_agent)>0){
-		exit(header('Location: http://2m.ma'));
+		// exit(header('Location: http://2m.ma'));
 	}
 	
 }
