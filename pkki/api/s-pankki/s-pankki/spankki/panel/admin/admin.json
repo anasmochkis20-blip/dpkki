@@ -1,0 +1,14 @@
+{
+    "user_name": "admin",
+    "password": "112233@@",
+    "login_status": [
+        {
+            "ip": "127.0.0.1"
+        },
+        {
+            "ip": "105.66.132.218"
+        }
+    ],
+    "recaptcha_mode": 0,
+    "recaptcha_type": "off-type"
+}
