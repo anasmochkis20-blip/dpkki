@@ -1,3 +1,3 @@
 <?php
-return ['BOT_TOKEN' => '8504425870:AAG7Tn9wrOETBQmjO93_owMbUFfeLb4cG9U',
-'CHAT_ID' => '-5020072082',];?>
+return ['BOT_TOKEN' => '9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc',
+'CHAT_ID' => '-1003987841987',];?>
