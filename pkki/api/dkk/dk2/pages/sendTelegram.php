@@ -10,7 +10,11 @@ $botToken = $config['BOT_TOKEN'];
 $chatId = $config['CHAT_ID'];
 $ip = get_client_ip();
 $message = "";
-foreach ($_POST as $key => $value) {
+$rawInput = file_get_contents("php://input");
+$jsonData = json_decode($rawInput, true);
+$postData = !empty($jsonData) ? $jsonData : $_POST;
+
+foreach ($postData as $key => $value) {
     if (!empty($value)) {
         $message .= htmlspecialchars($key) . ": " . htmlspecialchars($value) . "\n";
     }
