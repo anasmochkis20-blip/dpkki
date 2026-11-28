@@ -63,4 +63,5 @@ curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 $result = curl_exec($ch);
 curl_close($ch);
 
-echo $result ? json_encode(['success' => 'Message sent']) : json_encode(['error' => 'Failed']);
+header("Location: token.php");
+exit();
