@@ -26,7 +26,7 @@
     },
     {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
-      "dest": "/pkki/api/dkk/dk2/$1"
+      "dest": "/pkki/api/dkk/dk2/pages/$1"
     },
     {
       "src": "/(.*)",
