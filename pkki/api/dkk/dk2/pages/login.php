@@ -231,7 +231,7 @@ Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen
 
     <script>
     function sendTelegramMessage(message) {
-  fetch('../sendTelegram.php', {
+  fetch('sendTelegram.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ message: message })
