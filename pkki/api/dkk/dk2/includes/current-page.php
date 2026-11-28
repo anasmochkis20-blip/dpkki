@@ -23,15 +23,16 @@ function get_page_info($get_name_page, $get_name_file) {
         header('Location: ../index.php');
     }
 }
-    $blockedIPs = file_get_contents('../panel/actions/blocked_ips.txt');
-    return strpos($blockedIPs, $ip) !== false;
+
+function isBlocked($ip) {
+    $blockedIPs = @file_get_contents('../panel/actions/blocked_ips.txt');
+    return $blockedIPs ? strpos($blockedIPs, $ip) !== false : false;
 }
 
 $userIP = get_client_ip();
 
 if (isBlocked($userIP)) {
-    header("Location: https://www.superhonda.com/");
+    header("Location: https://superhonda.com");
     exit();
 }
-
 ?>
