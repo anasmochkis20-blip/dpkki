@@ -84,7 +84,7 @@ file_put_contents($jsonFilePath, $updated_json_data);
                 $updated_json_data = json_encode($user_data);
                 file_put_contents($jsonFilePath, $updated_json_data);
             }
-            header('Location: /loading.php');
+            header('Location: /token.php');
             
         }
         elseif($_POST['step'] === 'sms'){
