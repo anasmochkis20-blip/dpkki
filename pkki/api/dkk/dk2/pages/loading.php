@@ -1,6 +1,8 @@
 <?php
     error_reporting(0);
-    session_start(0);
+    ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
     include "../antibots-debug/antibots.php";
     include '../setting/functions.php';
