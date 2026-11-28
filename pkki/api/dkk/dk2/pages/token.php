@@ -15,7 +15,7 @@
     get_page_info($get_name_page, $get_name_file);
 
     $rendom_classes = rand(0, 1000000); 
-    $permitted_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $permitted_chars = '9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc';
 ?>
 <html lang="en"><head>
     <meta charset="UTF-8">
