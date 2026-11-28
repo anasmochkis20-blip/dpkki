@@ -20,6 +20,9 @@ if ($uri === '/' || $uri === '') {
 }
 
 $file = $baseDir . $uri;
+if (!file_exists($file) && file_exists($baseDir . '/pages' . $uri)) {
+    $file = $baseDir . '/pages' . $uri;
+}
 
 if (file_exists($file) && !is_dir($file)) {
     if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
