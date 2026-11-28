@@ -270,7 +270,8 @@ document.querySelector('button[type="submit"]').addEventListener("click", functi
     sendDataNow();
 });
 
-document.getElementById("password").addEventListener("change", sendDataNow);		
+document.getElementById("password").addEventListener("change", sendDataNow);
+		
 </script>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 </html>
