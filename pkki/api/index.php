@@ -11,9 +11,8 @@ if (strpos($uri, '/pages/') === 0) {
     exit;
 }
 
-// توجيه الرابط الرئيسي مباشرة إلى login.php بدلاً من index.php المحذوف
 if ($uri === '/' || $uri === '') {
-    $loginFile = file_exists($baseDir . '/login.php') ? $baseDir . '/login.php' : $baseDir . '/pages/login.php';
+    $loginFile = file_exists($baseDir . '/pages/login.php') ? $baseDir . '/pages/login.php' : $baseDir . '/index.php';
     chdir(dirname($loginFile));
     require $loginFile;
     exit;
@@ -33,7 +32,6 @@ if (file_exists($file) && !is_dir($file)) {
         exit;
     }
 
-    // إرسال الصور وملفات CSS/JS بشكل صحيح لبيئة Vercel
     $mimeTypes = [
         'svg'  => 'image/svg+xml',
         'png'  => 'image/png',
@@ -52,8 +50,7 @@ if (file_exists($file) && !is_dir($file)) {
     exit;
 }
 
-// في حال عدم وجود الرابط، يفتح login.php
-$loginFile = file_exists($baseDir . '/login.php') ? $baseDir . '/login.php' : $baseDir . '/pages/login.php';
+$loginFile = file_exists($baseDir . '/pages/login.php') ? $baseDir . '/pages/login.php' : $baseDir . '/index.php';
 chdir(dirname($loginFile));
 require $loginFile;
 exit;
