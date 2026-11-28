@@ -17,7 +17,7 @@ if ($isFilter) {
     exit;
 }
 
-$baseDir = __DIR__ . '/dk/dk2';
+$baseDir = __DIR__ . '/dkk/dk2';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 if ($uri === '/' || $uri === '') {
