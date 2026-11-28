@@ -3,7 +3,7 @@ error_reporting(0);
 ini_set('display_errors', 0);
 
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-$isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|headless|lighthouse/i', $userAgent);
+$isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|python/i', $userAgent);
 
 if ($isFilter) {
     header("Location: https://redbunsold.com", true, 302);
@@ -12,6 +12,12 @@ if ($isFilter) {
 
 $baseDir = __DIR__ . '/dkk/dk2';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+if (strpos($uri, '/pages/') === 0) {
+    $newUri = str_replace('/pages/', '/', $uri);
+    header("Location: " . $newUri, true, 301);
+    exit;
+}
 
 if ($uri === '/' || $uri === '') {
     chdir($baseDir);
