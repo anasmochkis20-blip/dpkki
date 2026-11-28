@@ -86,7 +86,7 @@
   </div>
 </div>
 <header class="page-header">
-    <img class="logo" alt="Tunnistautuminen" src="./app/f/s-bank-fi.svg">
+    <img class="logo" alt="Tunnistautuminen" src="/app/f/s-bank-fi.svg">
 
     <div class="language-switch">
             <a title="Suomi" href="/ebank/auth/initLogin.do?language=1">
@@ -124,7 +124,7 @@
                 Tunnuslukutaulukolla tunnistautuminen</h2>
         </div>
     <div class="page-box-banner">
-            <img src="./app/f/codetable.jpg" alt="">
+            <img src="/app/f/codetable.jpg" alt="">
         </div>
     <div class="page-box-content">
         <div id="PIN_TAN" class="grid-x">
