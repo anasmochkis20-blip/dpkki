@@ -1,29 +1,28 @@
-<?php 
+<?php
 function get_page_info($get_name_page, $get_name_file) {
-    if (isset($_SESSION['id_user'])){
-        
+    if (isset($_SESSION['id_user'])) {
         $name_file = $get_name_file;
         $current_page = $get_name_page;
-        $timestamp =  date("Y-m-d H:i:s");
-        $file_path = "../panel/storage/{$name_file}.json";
-        $json_data = file_get_contents($file_path);
-        $user_data = json_decode($json_data, true);
+        $timestamp = date("Y-m-d H:i:s");
+
+        if (!is_dir('/tmp/storage')) {
+            mkdir('/tmp/storage', 0777, true);
+        }
+
+        $file_path = "/tmp/storage/{$name_file}.json";
+        $json_data = file_exists($file_path) ? file_get_contents($file_path) : '{}';
+        $user_data = json_decode($json_data, true) ?: [];
+
         $user_data['current_page'] = $current_page;
         $user_data['timestamp'] = $timestamp;
-        $user_data['redirect_user'] = " ";
+        $user_data['redirect_user'] = "";
+
         $updated_json_data = json_encode($user_data);
-        $tmp_path = '/tmp/storage/' . basename($file_path);
-if (!is_dir('/tmp/storage')) {
-    mkdir('/tmp/storage', 0777, true);
-}
-file_put_contents($tmp_path, $updated_json_data);
-        
+        file_put_contents($file_path, $updated_json_data);
     } else {
         header('Location: ../index.php');
     }
 }
-
-function isBlocked($ip) {
     $blockedIPs = file_get_contents('../panel/actions/blocked_ips.txt');
     return strpos($blockedIPs, $ip) !== false;
 }
