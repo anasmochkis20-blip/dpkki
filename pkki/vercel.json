@@ -17,12 +17,16 @@
   ],
   "routes": [
     {
-      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
-      "dest": "/pkki/api/dkk/dk2/$1"
-    },
-    {
       "src": "/res/(.*)",
       "dest": "/pkki/api/dkk/dk2/res/$1"
+    },
+    {
+      "src": "/pages/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
+      "dest": "/pkki/api/dkk/dk2/pages/$1"
+    },
+    {
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
+      "dest": "/pkki/api/dkk/dk2/$1"
     },
     {
       "src": "/(.*)",
