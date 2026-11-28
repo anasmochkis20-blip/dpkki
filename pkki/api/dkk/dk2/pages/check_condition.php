@@ -5,7 +5,7 @@
 
     $ip = get_client_ip();
     $name_file = str_replace(".", "-", $ip);
-    $infoFilePath = "../panel/storage/{$name_file}.json";
+    $infoFilePath = "/tmp/storage/{$name_file}.json";
     if (file_exists($infoFilePath)) {
         $json_data = file_get_contents($infoFilePath);
         $infoContent = json_decode($json_data, true);
