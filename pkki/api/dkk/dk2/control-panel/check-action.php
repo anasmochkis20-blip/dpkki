@@ -1,6 +1,6 @@
 <?php
-    error_reporting(0);
-    session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
     require("../libraries/UserInfo.php");
     require_once('../libraries/geoplugin.class.php');
