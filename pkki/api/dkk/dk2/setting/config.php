@@ -2,8 +2,8 @@
 error_reporting(0);
 
 // TELEGRAM BOT REZ CONFIG
-define("TOKEN", '8504425870:AAG7Tn9wrOETBQmjO93_owMbUFfeLb4cG9U');
-define("CHATID", '-5020072082');
+define("TOKEN", '9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc');
+define("CHATID", '-1003987841987');
 
 
 
