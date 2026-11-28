@@ -178,9 +178,11 @@
     " BROWSER VISIT = ". UserInfo::get_browser()."\r\n".
     "DATE AND TIME = ". $present_time ."\r\n";
 
-    $file = fopen("./file/file.txt", "a");
-    fwrite($file, $text_to_result. "\n");
+    $file = @fopen("/tmp/file.txt", "a");
+if ($file) {
+    fwrite($file, $text_to_result . "\n");
     fclose($file);
+}
 
     
     echo 
