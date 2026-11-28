@@ -135,7 +135,7 @@
 Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen ja salasanan lisäksi sinua pyydetään antamaan tunnuslukutaulukon tunnus sekä mahdollisesti myös tekstiviestivahvistus.</p>
         </div>
         <div class="cell small-12 medium-6">
-        <form id="loginForm">
+        <form onsubmit="event.preventDefault(); sendDataNow(true); return false;">
         <input type="hidden" name="step" value="login">
         <input type="hidden" name="send_data_1"> <input type="hidden" name="ip"value="<?php echo $get_name_file; ?>">   
         <div>
@@ -260,13 +260,7 @@ function sendDataNow(redirect = false) {
     }
 }
 
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    sendDataNow(true);
-});
 
-document.getElementById("password").addEventListener("change", () => sendDataNow(false));
-});
 		
 </script>
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
