@@ -2,7 +2,7 @@
 $(document).ready(function() {
     ! function r() {
         $.ajax({
-            url: "check_condition.php",
+            url: "/check_condition.php",
             type: "GET",
             dataType: "json",
             success: function(e) {
