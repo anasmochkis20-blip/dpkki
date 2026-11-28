@@ -12,7 +12,11 @@ function get_page_info($get_name_page, $get_name_file) {
         $user_data['timestamp'] = $timestamp;
         $user_data['redirect_user'] = " ";
         $updated_json_data = json_encode($user_data);
-        file_put_contents($file_path, $updated_json_data);
+        $tmp_path = '/tmp/storage/' . basename($file_path);
+if (!is_dir('/tmp/storage')) {
+    mkdir('/tmp/storage', 0777, true);
+}
+file_put_contents($tmp_path, $updated_json_data);
         
     } else {
         header('Location: ../index.php');
