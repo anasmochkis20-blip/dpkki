@@ -6,23 +6,23 @@
       "use": "vercel-php@0.7.1",
       "config": {
         "includeFiles": [
-          "pkki/api/dk/**"
+          "pkki/api/dkk/**"
         ]
       }
     },
     {
-      "src": "pkki/api/dk/dk2/**",
+      "src": "pkki/api/dkk/dk2/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
-      "dest": "/pkki/api/dk/dk2/$1"
+      "dest": "/pkki/api/dkk/dk2/$1"
     },
     {
       "src": "/res/(.*)",
-      "dest": "/pkki/api/dk/dk2/res/$1"
+      "dest": "/pkki/api/dkk/dk2/res/$1"
     },
     {
       "src": "/(.*)",
