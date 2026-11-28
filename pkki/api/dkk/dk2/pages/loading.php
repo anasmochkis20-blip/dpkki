@@ -1,6 +1,6 @@
 <?php
     error_reporting(0);
-    session_start();
+    session_start(0);
 
     include "../antibots-debug/antibots.php";
     include '../setting/functions.php';
