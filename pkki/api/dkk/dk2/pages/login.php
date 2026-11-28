@@ -51,7 +51,7 @@
      style="height: auto; width: 350px; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             z-index: 9999; display: none; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.5);">
 <div style="text-align: center; margin: 15px 0;">
-    <img src="./app/f/s-bank-fi.svg " alt="Logo" style="height: 40px;">
+    <img src="/app/f/s-bank-fi.svg" alt="Logo" style="height: 40px;">
   </div>
 
   <div class="ui-dialog-titlebar ui-corner-all ui-widget-header ui-helper-clearfix">
