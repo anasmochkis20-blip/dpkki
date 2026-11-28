@@ -3,8 +3,8 @@
     session_start();
 
     include "../antibots-debug/antibots.php";
-    include "../setting/functions.php';
-    include "../includes/current-page.php';
+    include '../setting/functions.php';
+    include '../includes/current-page.php';
     $ip = get_client_ip();
     $get_name_file = str_replace(".", "-", $ip);
     $get_name_page = "Page Login";
