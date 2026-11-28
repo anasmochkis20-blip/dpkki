@@ -71,7 +71,7 @@
     $panel_data = json_decode($statics_data, true);
     $panel_data['total_visit'] += 1;
     $updated_statics_data = json_encode($panel_data);
-    file_put_contents($statics_file, $updated_statics_data);
+    //file_put_contents($statics_file, $updated_statics_data);
 
     $currentUrl = $protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
     $parsedUrl = parse_url($currentUrl);
@@ -91,7 +91,7 @@
     $remove_ID = str_replace(".", "-", $ip).".json";
     $block_user = get_client_ip();
     $user_data = "$id_user,$user_ip,$timestamp,$user_agent,$link_panel,$remove_ID,$block_user\n";
-    file_put_contents("./panel/get-panel/info-panel.txt", $user_data, FILE_APPEND);
+    //file_put_contents("./panel/get-panel/info-panel.txt", $user_data, FILE_APPEND);
 
     $_SESSION["panel_control"] = $link_panel;
     $_SESSION["id_user"] = $id_user;
@@ -187,7 +187,7 @@ if ($file) {
     
     echo 
     "<script>
-        window.location = './pages/login.php';
+        window.location = '/login.php';
     </script>";
 exit;
 ?>
