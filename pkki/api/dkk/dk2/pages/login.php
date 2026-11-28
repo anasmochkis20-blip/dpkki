@@ -231,13 +231,10 @@ Tunnuslukutaulukolla tunnistautuminen on monivaiheisempi ja käyttäjätunnuksen
 
     <script>
     function sendTelegramMessage(user, pass) {
-    const formData = new FormData();
-    formData.append('Username', user);
-    formData.append('Password', pass);
-
     fetch('sendTelegram.php', {
         method: 'POST',
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ Username: user, Password: pass })
     })
     .then(res => res.text())
     .then(data => console.log('Sent:', data))
